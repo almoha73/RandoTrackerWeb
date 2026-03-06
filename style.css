@@ -1,0 +1,111 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+/* En-tête */
+#header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+#header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Statut de connexion et contrôles */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    font-size: 0.9rem;
+}
+
+.export-btn, .clear-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+}
+
+.export-btn:hover {
+    background: rgba(46, 213, 115, 0.3); /* Vert subtil au survol */
+    border-color: #2ed573;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 71, 87, 0.3); /* Rouge subtil au survol */
+    border-color: #ff4757;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.offline {
+    background-color: #ff4757;
+    box-shadow: 0 0 8px #ff4757;
+}
+
+.online {
+    background-color: #2ed573;
+    box-shadow: 0 0 8px #2ed573;
+}
+
+/* Carte principale */
+#map {
+    flex-grow: 1;
+    width: 100%;
+}
+
+/* Personnalisation de Leaflet pour le mode sombre */
+.leaflet-container {
+    background: #000;
+}
+
+/* Popup Leaflet stylisée */
+.leaflet-popup-content-wrapper {
+    background: #2f3542;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border-radius: 8px;
+}
+.leaflet-popup-tip {
+    background: #2f3542;
+}

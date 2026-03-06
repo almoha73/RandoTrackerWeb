@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi Rando en Direct</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header">
+        <h1>Suivi Rando en Direct 🏔️</h1>
+        <div class="header-controls">
+            <div id="status">
+                <span class="indicator offline" id="connection-status"></span>
+                <span id="status-text">En attente de connexion...</span>
+            </div>
+            <button id="export-gpx" class="export-btn" style="display: none;">Exporter GPX ⬇️</button>
+            <button id="clear-trace" class="clear-btn">Effacer Trace 🗑️</button>
+        </div>
+    </div>
+
+    <!-- Container for the map -->
+    <div id="map"></div>
+
+    <!-- Firebase SDK (Version Compat pour fonctionner sans serveur local) -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Firebase configuration provided by the user
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkZZDTbX9FsNg-R-iHbLRlOABJfX78f1c",
+            authDomain: "randotrackerweb.firebaseapp.com",
+            databaseURL: "https://randotrackerweb-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "randotrackerweb",
+            storageBucket: "randotrackerweb.firebasestorage.app",
+            messagingSenderId: "186953785445",
+            appId: "1:186953785445:web:6841453c0560429f4b668c",
+            measurementId: "G-LS6SEHNQ5Q"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Make database accessible globally for the main script
+        window.firebaseDB = database;
+    </script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
